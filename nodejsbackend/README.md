@@ -49,6 +49,9 @@ npm run dev
 - Booking SMS notify: `POST /notify/booking-sms` `{ "appointmentId": "…" }`
 - Reminder tick: `POST /notify/reminder-tick`
 - Reminder force dial: `POST /notify/reminder-call` `{ "appointmentId": "…", "force": true }`
+- Doctor confirm/cancel notify (SMS + AI call): `POST /notify/appointment-status` `{ "appointmentId": "…", "status": "CONFIRMED" | "CANCELLED" }`
+
+Status calls use `RETELL_STATUS_AGENT_ID` (falls back to `RETELL_REMINDER_AGENT_ID`). Prompt: [docs/status_agent_prompt.md](../docs/status_agent_prompt.md).
 
 ## Retell dashboard — Custom Functions
 

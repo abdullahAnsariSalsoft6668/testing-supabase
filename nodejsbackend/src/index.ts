@@ -8,6 +8,7 @@ import voiceRouter from './routes/voice';
 import notifyRouter from './routes/notify';
 import { startReminderJob } from './services/reminderJob';
 import { isReminderConfigured } from './services/reminders';
+import { isStatusCallConfigured } from './services/statusNotify';
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.get('/health', (_req, res) => {
       config.twilioAccountSid && config.twilioAuthToken && config.twilioFromNumber,
     ),
     reminderConfigured: isReminderConfigured(),
+    statusCallConfigured: isStatusCallConfigured(),
     reminderEnabled: config.reminderEnabled,
     reminderLeadMinutes: config.reminderLeadMinutes,
     reminderWindowMinutes: config.reminderWindowMinutes,

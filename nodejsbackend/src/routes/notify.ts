@@ -1,8 +1,17 @@
 import { Router, type Request, type Response } from 'express';
 import { sendBookingConfirmationSms } from '../services/sms.js';
 import { runReminderTick, sendReminderCall } from '../services/reminders.js';
+import { notifyAppointmentStatus, type StatusKind } from '../services/statusNotify.js';
 
 const router = Router();
+
+function parseStatusKind(raw: unknown): StatusKind | null {
+  const value = String(raw ?? '')
+    .trim()
+    .toUpperCase();
+  if (value === 'CONFIRMED' || value === 'CANCELLED') return value;
+  return null;
+}
 
 /**
  * POST /notify/booking-sms
@@ -36,6 +45,51 @@ router.post('/booking-sms', async (req: Request, res: Response) => {
     skipped: result.status === 'skipped',
     reason: result.reason,
     appointmentId,
+  });
+});
+
+/**
+ * POST /notify/appointment-status
+ * Body: { appointmentId, status: 'CONFIRMED' | 'CANCELLED' }
+ * Doctor confirm/cancel → SMS + AI phone call to the patient.
+ */
+router.post('/appointment-status', async (req: Request, res: Response) => {
+  const appointmentId = String(req.body?.appointmentId ?? req.body?.appointment_id ?? '').trim();
+  const kind = parseStatusKind(req.body?.status ?? req.body?.kind ?? req.body?.notification_type);
+  console.log('[notify] POST /notify/appointment-status', {
+    appointmentId: appointmentId || null,
+    status: kind,
+  });
+
+  if (!appointmentId) {
+    console.warn('[notify] RESULT: 400 missing appointmentId');
+    return res.status(400).json({ sent: false, error: 'appointmentId is required' });
+  }
+  if (!kind) {
+    console.warn('[notify] RESULT: 400 invalid status');
+    return res.status(400).json({
+      sent: false,
+      error: "status must be 'CONFIRMED' or 'CANCELLED'",
+    });
+  }
+
+  const result = await notifyAppointmentStatus(appointmentId, kind);
+  const smsSent = result.sms.status === 'sent';
+  const callSent = result.call.status === 'sent';
+
+  console.log('[notify] appointment-status RESULT', {
+    appointmentId,
+    kind,
+    sms: result.sms.status,
+    call: result.call.status,
+  });
+
+  return res.json({
+    sent: smsSent || callSent,
+    appointmentId,
+    status: kind,
+    sms: result.sms,
+    call: result.call,
   });
 });
 

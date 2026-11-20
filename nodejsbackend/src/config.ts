@@ -72,6 +72,11 @@ export const config = {
   twilioDefaultCountry: env('TWILIO_DEFAULT_COUNTRY', '1').replace(/^\+/, ''),
   /** CareHub Reminder agent — not the Talk to AI agent. */
   retellReminderAgentId: env('RETELL_REMINDER_AGENT_ID'),
+  /**
+   * Outbound agent for doctor confirm/cancel notices.
+   * Falls back to RETELL_REMINDER_AGENT_ID if empty — prefer a dedicated status agent.
+   */
+  retellStatusAgentId: env('RETELL_STATUS_AGENT_ID'),
   /** Retell-purchased From number for outbound reminder dials. */
   retellFromNumber: env('RETELL_FROM_NUMBER'),
   reminderEnabled: env('REMINDER_ENABLED', 'true') !== 'false',

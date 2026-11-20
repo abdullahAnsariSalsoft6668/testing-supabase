@@ -77,6 +77,11 @@ const DoctorAppointmentDetail = () => {
                                 </Pressable>
                             </>
                         ) : null}
+                        {appointment.status !== 'CANCELLED' && appointment.status !== 'COMPLETED' ? (
+                            <Pressable style={healthScreenStyles.secondaryBtn} onPress={() => setStatus('CANCELLED')}>
+                                <TextComp text="Cancel visit" style={healthScreenStyles.secondaryBtnText} />
+                            </Pressable>
+                        ) : null}
                     </View>
                 )}
             </ScrollView>

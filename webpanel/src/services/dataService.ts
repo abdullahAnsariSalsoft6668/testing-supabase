@@ -400,11 +400,18 @@ export async function listAllAppointments(limit = 40, hospitalId?: string | null
 export async function updateAppointmentStatus(id: string, status: AppointmentStatus) {
   const { data, error } = await supabase.from('appointments').update({ status }).eq('id', id).select().single();
   if (error) throw error;
+  if (status === 'CONFIRMED' || status === 'CANCELLED') {
+    notifyAppointmentStatus(id, status);
+  }
   return data as Appointment;
 }
 
+function nodeNotifyBaseUrl() {
+  return (import.meta.env.VITE_NODE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, '') ?? '';
+}
+
 function notifyBookingSms(appointmentId: string) {
-  const baseUrl = (import.meta.env.VITE_NODE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, '') ?? '';
+  const baseUrl = nodeNotifyBaseUrl();
   if (!baseUrl || !appointmentId) return;
 
   void fetch(`${baseUrl}/notify/booking-sms`, {
@@ -413,6 +420,20 @@ function notifyBookingSms(appointmentId: string) {
     body: JSON.stringify({ appointmentId }),
   }).catch((err) => {
     console.warn('[appointment] booking SMS notify failed:', err);
+  });
+}
+
+/** Doctor confirm/cancel → patient SMS + AI call (Node). */
+function notifyAppointmentStatus(appointmentId: string, status: 'CONFIRMED' | 'CANCELLED') {
+  const baseUrl = nodeNotifyBaseUrl();
+  if (!baseUrl || !appointmentId) return;
+
+  void fetch(`${baseUrl}/notify/appointment-status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ appointmentId, status }),
+  }).catch((err) => {
+    console.warn('[appointment] status notify failed:', err);
   });
 }
 

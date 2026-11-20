@@ -3,8 +3,12 @@ import { getSupabase } from '@/utils/supabase';
 import { getLocalDateIso } from '@/utils/date';
 import type { Appointment, AppointmentStatus, Patient } from '@/types/database';
 
+function nodeNotifyBaseUrl() {
+    return EXPO_PUBLIC_NODE_API_BASE_URL?.trim().replace(/\/$/, '') ?? '';
+}
+
 function notifyBookingSms(appointmentId: string) {
-    const baseUrl = EXPO_PUBLIC_NODE_API_BASE_URL?.trim().replace(/\/$/, '') ?? '';
+    const baseUrl = nodeNotifyBaseUrl();
     if (!baseUrl || !appointmentId) return;
 
     void fetch(`${baseUrl}/notify/booking-sms`, {
@@ -13,6 +17,20 @@ function notifyBookingSms(appointmentId: string) {
         body: JSON.stringify({ appointmentId }),
     }).catch((err) => {
         console.warn('[appointment] booking SMS notify failed:', err);
+    });
+}
+
+/** Doctor confirm/cancel → patient SMS + AI call (Node). */
+function notifyAppointmentStatus(appointmentId: string, status: 'CONFIRMED' | 'CANCELLED') {
+    const baseUrl = nodeNotifyBaseUrl();
+    if (!baseUrl || !appointmentId) return;
+
+    void fetch(`${baseUrl}/notify/appointment-status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appointmentId, status }),
+    }).catch((err) => {
+        console.warn('[appointment] status notify failed:', err);
     });
 }
 
@@ -77,6 +95,9 @@ export async function updateAppointmentStatus(appointmentId: string, status: App
         .select('*')
         .single();
     if (error) throw error;
+    if (status === 'CONFIRMED' || status === 'CANCELLED') {
+        notifyAppointmentStatus(appointmentId, status);
+    }
     return data as Appointment;
 }
 
