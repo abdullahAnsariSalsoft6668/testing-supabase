@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareHub Test Checklist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rufina:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #1e75e5;
+        --primary-dark: #155cb8;
+        --primary-soft: rgba(30, 117, 229, 0.12);
+        --primary-tint: #e8f1fc;
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --text: #1a1d26;
+        --muted: #6b7280;
+        --border: rgba(15, 23, 42, 0.1);
+        --ok: #2fa36b;
+        --ok-soft: rgba(47, 163, 107, 0.12);
+        --danger: #e85d4c;
+        --danger-soft: rgba(232, 93, 76, 0.12);
+        --radius: 16px;
+        --shadow: 0 8px 24px rgba(26, 29, 38, 0.06);
+        --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+        --display: 'Rufina', Georgia, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 28px 20px 80px;
+      }
+
+      header.hero {
+        background: var(--primary);
+        color: #fff;
+        border-radius: 22px;
+        padding: 28px 28px 24px;
+        box-shadow: 0 10px 28px rgba(30, 117, 229, 0.28);
+        margin-bottom: 20px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      header.hero h1 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      header.hero p {
+        margin: 10px 0 0;
+        max-width: 52ch;
+        opacity: 0.92;
+        font-size: 0.95rem;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .progress-wrap {
+        flex: 1;
+        min-width: 220px;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .progress-label strong {
+        color: var(--text);
+      }
+
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        background: #e5eaf1;
+        overflow: hidden;
+      }
+
+      .bar > span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: var(--primary);
+        border-radius: inherit;
+        transition: width 220ms ease;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        font-size: 0.88rem;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-secondary {
+        background: var(--card);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        background: var(--primary-tint);
+      }
+
+      .btn-danger {
+        background: var(--danger-soft);
+        color: var(--danger);
+        border-color: transparent;
+      }
+
+      .btn-danger:hover {
+        filter: brightness(0.97);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 18px 8px;
+        margin-bottom: 14px;
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .accounts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding-bottom: 10px;
+      }
+
+      label.field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      label.field input,
+      .fail-table input,
+      .fail-table textarea {
+        min-height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #f8fafc;
+        padding: 0 12px;
+        font: inherit;
+        color: var(--text);
+      }
+
+      label.field input:focus,
+      .fail-table input:focus,
+      .fail-table textarea:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 1px;
+        background: #fff;
+      }
+
+      details.phase {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+
+      details.phase[open] {
+        border-color: rgba(30, 117, 229, 0.28);
+      }
+
+      summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 18px;
+        user-select: none;
+        min-height: 64px;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .phase-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 800;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+      }
+
+      details.phase.done .phase-num {
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+
+      .phase-title {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .phase-title strong {
+        display: block;
+        font-size: 1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .phase-title span {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .phase-count {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .chev {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--bg);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        transition: transform 180ms ease;
+        flex-shrink: 0;
+      }
+
+      details[open] .chev {
+        transform: rotate(180deg);
+      }
+
+      .items {
+        padding: 0 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .subhead {
+        margin: 10px 4px 4px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--primary);
+      }
+
+      .item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 12px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        background: var(--bg);
+        min-height: 48px;
+      }
+
+      .item:hover {
+        border-color: rgba(30, 117, 229, 0.18);
+      }
+
+      .item.checked {
+        background: var(--ok-soft);
+        border-color: transparent;
+      }
+
+      .item input[type='checkbox'] {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        accent-color: var(--primary);
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .item label {
+        flex: 1;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+
+      .item.checked label {
+        color: #1f5d3d;
+      }
+
+      .code {
+        margin: 8px 4px 4px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .notes {
+        font-size: 0.88rem;
+        color: var(--muted);
+        padding-bottom: 8px;
+      }
+
+      .notes li {
+        margin-bottom: 6px;
+      }
+
+      .fail-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+      }
+
+      .fail-table th,
+      .fail-table td {
+        border-bottom: 1px solid var(--border);
+        padding: 8px 6px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.82rem;
+      }
+
+      .fail-table th {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .fail-table textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        resize: vertical;
+      }
+
+      .saved {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        background: #0f172a;
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 180ms ease, transform 180ms ease;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      .saved.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 720px) {
+        .accounts {
+          grid-template-columns: 1fr;
+        }
+
+        header.hero {
+          padding: 22px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <p class="eyebrow">CareHub QA</p>
+        <h1>Full test checklist</h1>
+        <p>
+          Tick items as you test. Progress and notes save in this browser
+          (localStorage) — refresh ke baad bhi same rahenge.
+        </p>
+        <div class="hero-meta">
+          <span class="chip">Migrations 024–031</span>
+          <span class="chip">Web + Mobile + Railway</span>
+          <span class="chip" id="lastSavedChip">Not saved yet</span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Overall progress</span>
+            <strong id="progressText">0 / 0</strong>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="expandAll">Expand all</button>
+          <button type="button" class="btn btn-secondary" id="collapseAll">Collapse all</button>
+          <button type="button" class="btn btn-danger" id="resetAll">Reset</button>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Test accounts">
+        <h2>Test accounts</h2>
+        <div class="accounts">
+          <label class="field"
+            >Platform ADMIN
+            <input data-field="admin" type="email" placeholder="admin@…" autocomplete="off" />
+          </label>
+          <label class="field"
+            >HOSPITAL_ADMIN
+            <input data-field="hospitalAdmin" type="email" placeholder="clinic@…" autocomplete="off" />
+          </label>
+          <label class="field"
+            >DOCTOR
+            <input data-field="doctor" type="email" placeholder="doctor@…" autocomplete="off" />
+          </label>
+          <label class="field"
+            >PATIENT
+            <input data-field="patient" type="email" placeholder="patient@…" autocomplete="off" />
+          </label>
+        </div>
+      </section>
+
+      <div id="phases"></div>
+
+      <section class="card">
+        <h2>Fail log</h2>
+        <table class="fail-table">
+          <thead>
+            <tr>
+              <th style="width: 3rem">#</th>
+              <th style="width: 6rem">Phase</th>
+              <th>What failed</th>
+              <th>Expected</th>
+              <th>Actual</th>
+              <th>Fix</th>
+            </tr>
+          </thead>
+          <tbody id="failBody"></tbody>
+        </table>
+        <button type="button" class="btn btn-secondary" id="addFailRow">Add row</button>
+      </section>
+
+      <section class="card">
+        <h2>Notes</h2>
+        <ul class="notes">
+          <li>Patient <code>users.phone</code> must be E.164 (<code>+1…</code> / <code>+92…</code>).</li>
+          <li>Status agent: <code>docs/status_agent_prompt.md</code></li>
+          <li>Reminder reschedule = same doctor + <code>reschedule_appointment</code> (not cancel+book).</li>
+          <li>Do not point Retell functions at <code>/notify/reminder-call</code>.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="saved" id="savedToast" role="status">Saved</div>
+
+    <script>
+      const STORAGE_KEY = 'carehub-test-checklist-v1';
+
+      const PHASES = [
+        {
+          id: 'p0',
+          title: 'Phase 0 — Smoke',
+          items: [
+            '`curl …/health` → status: ok',
+            'retellConfigured: true',
+            'twilioConfigured: true',
+            'reminderConfigured: true',
+            'statusCallConfigured: true',
+            'Web login page loads',
+            'Mobile login loads',
+            'Wrong password → clear error',
+            'Correct login → correct role home',
+          ],
+        },
+        {
+          id: 'p1',
+          title: 'Phase 1 — Hospital onboarding',
+          items: [
+            'Apply as hospital (web) → pending screen',
+            'Platform admin → hospital requests → Approve',
+            'Hospital admin can sign in',
+            'Rejected hospital → rejected screen (optional)',
+          ],
+        },
+        {
+          id: 'p2',
+          title: 'Phase 2 — Clinic setup',
+          items: [
+            'Departments list / add department',
+            'Clinic options: specialization',
+            'Clinic options: qualification',
+            'Doctor registers → picks hospital → PENDING',
+            'Hospital admin Approves doctor',
+            'Doctor login → Doctor Home (not pending)',
+            'Pending doctor blocked from Schedule/Visits',
+          ],
+        },
+        {
+          id: 'p3',
+          title: 'Phase 3 — Doctor schedule',
+          items: [
+            'Doctor → Schedule',
+            'Month calendar + prev/next',
+            'Past dates disabled',
+            'Time pills (30 min) on the right',
+            'Time zone chip shown',
+            'Select day + time → Add slot',
+            'Slot appears as AVAILABLE',
+            'Dot marker on days with slots',
+            'Taken times struck through / disabled',
+            'Remove slot works',
+            'Mobile schedule can add/list slots (optional)',
+          ],
+        },
+        {
+          id: 'p4',
+          title: 'Phase 4 — Patient booking',
+          items: [
+            'Patient chooses hospital (if required)',
+            'Patient Home: greeting, hospital, Find care / My visits',
+            'Stats: Upcoming / All visits',
+            'Empty Next visits → CTA works',
+            'Find care → approved doctors at their hospital only',
+            'Book open slot → PENDING',
+            'Booking SMS received (E.164 phone)',
+            'Cannot book doctor at another hospital',
+            'Taken slot not bookable / error',
+            'My visits lists the new appointment',
+          ],
+        },
+        {
+          id: 'p5',
+          title: 'Phase 5 — Confirm / cancel + notify',
+          sections: [
+            {
+              name: 'Confirm',
+              items: [
+                'Doctor → Visits → Confirm on PENDING',
+                'Status → CONFIRMED in doctor UI',
+                'Patient My visits → CONFIRMED',
+                'Patient SMS: confirmed',
+                'Patient AI call: confirm message, then hangup',
+                'Node logs: /notify/appointment-status',
+              ],
+            },
+            {
+              name: 'Cancel',
+              items: [
+                'Doctor → Cancel on another visit',
+                'Status → CANCELLED',
+                'Patient sees CANCELLED',
+                'Patient SMS: cancelled',
+                'Patient AI call: cancel message, then hangup',
+                'Slot freed (AVAILABLE again)',
+              ],
+            },
+            {
+              name: 'Mobile / force (optional)',
+              items: [
+                'Confirm from mobile appointment detail',
+                'Cancel visit on mobile + notify fires',
+                'Force notify curl returns sent: true (or clear skip reason)',
+              ],
+            },
+          ],
+          code: `curl -X POST https://testing-supabase-production.up.railway.app/notify/appointment-status \\
+  -H 'Content-Type: application/json' \\
+  -d '{"appointmentId":"UUID","status":"CONFIRMED"}'`,
+        },
+        {
+          id: 'p6',
+          title: 'Phase 6 — Talk to AI',
+          items: [
+            'Talk to AI starts LiveKit/Retell session',
+            'Mic permission OK',
+            'Agent lists doctors / slots',
+            'Book by voice succeeds',
+            'Node logs: POST /retell/tools/...',
+            'No random screening questions',
+            'Other-doctor ask handled; same hospital only',
+          ],
+        },
+        {
+          id: 'p7',
+          title: 'Phase 7 — Reminder outbound call',
+          items: [
+            'Call connects to patient phone',
+            'Speaks date/time clearly (not ISO / 14:30)',
+            'Confirm attending → thank + end_call',
+            'Reschedule → list_slots → reschedule_appointment',
+            'After reschedule: spoken new time + end_call',
+            'DB: same appointment_id, new date/time',
+            'Cancel → spoken success/fail → end_call',
+            'Ask other doctor → redirect to app',
+            'Voicemail → short message + end_call',
+            'Long call still announces result before end_call',
+          ],
+          code: `curl -X POST https://testing-supabase-production.up.railway.app/notify/reminder-call \\
+  -H 'Content-Type: application/json' \\
+  -d '{"appointmentId":"UUID","force":true}'`,
+        },
+        {
+          id: 'p8',
+          title: 'Phase 8 — Admin / edge',
+          items: [
+            'Platform admin dashboard counts',
+            'Hospital admin scoped to own hospital',
+            'Admin appointments list (scoped if hospital admin)',
+            'Patient profile edit + account chip',
+            'Sign out → login',
+            'Remember me (email only)',
+            'Empty states helpful (not blank)',
+            'Slow network → skeleton then content',
+          ],
+        },
+        {
+          id: 'p9',
+          title: 'Phase 9 — Full round-trip',
+          items: [
+            'Approve hospital',
+            'Approve doctor',
+            'Doctor adds tomorrow slots',
+            'Patient books',
+            'Booking SMS received',
+            'Doctor confirms → SMS + AI call',
+            'Patient sees CONFIRMED',
+            'Reminder force call works',
+            'Doctor cancels another visit → SMS + AI call',
+            'Patient sees CANCELLED',
+          ],
+        },
+      ];
+
+      function defaultState() {
+        return {
+          checks: {},
+          fields: { admin: '', hospitalAdmin: '', doctor: '', patient: '' },
+          open: { p0: true },
+          fails: [{ phase: '', failed: '', expected: '', actual: '', fix: '' }],
+          updatedAt: null,
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return { ...defaultState(), ...JSON.parse(raw) };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let saveTimer = null;
+
+      function persist() {
+        state.updatedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const chip = document.getElementById('lastSavedChip');
+        chip.textContent = 'Saved ' + new Date(state.updatedAt).toLocaleTimeString();
+        const toast = document.getElementById('savedToast');
+        toast.classList.add('show');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => toast.classList.remove('show'), 1200);
+      }
+
+      function allItemIds() {
+        const ids = [];
+        PHASES.forEach((phase) => {
+          if (phase.sections) {
+            phase.sections.forEach((sec, si) => {
+              sec.items.forEach((_, ii) => ids.push(`${phase.id}-s${si}-${ii}`));
+            });
+          } else {
+            phase.items.forEach((_, ii) => ids.push(`${phase.id}-${ii}`));
+          }
+        });
+        return ids;
+      }
+
+      function updateProgress() {
+        const ids = allItemIds();
+        const done = ids.filter((id) => state.checks[id]).length;
+        document.getElementById('progressText').textContent = `${done} / ${ids.length}`;
+        document.getElementById('progressBar').style.width =
+          ids.length === 0 ? '0%' : `${Math.round((done / ids.length) * 100)}%`;
+
+        PHASES.forEach((phase) => {
+          const el = document.querySelector(`details[data-phase="${phase.id}"]`);
+          if (!el) return;
+          let total = 0;
+          let checked = 0;
+          if (phase.sections) {
+            phase.sections.forEach((sec, si) => {
+              sec.items.forEach((_, ii) => {
+                total += 1;
+                if (state.checks[`${phase.id}-s${si}-${ii}`]) checked += 1;
+              });
+            });
+          } else {
+            phase.items.forEach((_, ii) => {
+              total += 1;
+              if (state.checks[`${phase.id}-${ii}`]) checked += 1;
+            });
+          }
+          el.querySelector('.phase-count').textContent = `${checked}/${total}`;
+          el.classList.toggle('done', total > 0 && checked === total);
+        });
+      }
+
+      function renderPhases() {
+        const root = document.getElementById('phases');
+        root.innerHTML = PHASES.map((phase) => {
+          let body = '';
+          if (phase.code) {
+            body += `<pre class="code">${phase.code}</pre>`;
+          }
+          if (phase.sections) {
+            body += phase.sections
+              .map((sec, si) => {
+                const rows = sec.items
+                  .map((text, ii) => {
+                    const id = `${phase.id}-s${si}-${ii}`;
+                    const on = !!state.checks[id];
+                    return `<div class="item ${on ? 'checked' : ''}">
+                      <input type="checkbox" id="${id}" data-check="${id}" ${on ? 'checked' : ''} />
+                      <label for="${id}">${text}</label>
+                    </div>`;
+                  })
+                  .join('');
+                return `<div class="subhead">${sec.name}</div>${rows}`;
+              })
+              .join('');
+          } else {
+            body += phase.items
+              .map((text, ii) => {
+                const id = `${phase.id}-${ii}`;
+                const on = !!state.checks[id];
+                return `<div class="item ${on ? 'checked' : ''}">
+                  <input type="checkbox" id="${id}" data-check="${id}" ${on ? 'checked' : ''} />
+                  <label for="${id}">${text}</label>
+                </div>`;
+              })
+              .join('');
+          }
+          const open = state.open[phase.id] ? 'open' : '';
+          const num = phase.id.replace('p', '');
+          return `<details class="phase" data-phase="${phase.id}" ${open}>
+            <summary>
+              <span class="phase-num">${num}</span>
+              <div class="phase-title">
+                <strong>${phase.title}</strong>
+                <span>Tap to expand</span>
+              </div>
+              <span class="phase-count">0/0</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="items">${body}</div>
+          </details>`;
+        }).join('');
+      }
+
+      function renderFails() {
+        const body = document.getElementById('failBody');
+        body.innerHTML = state.fails
+          .map(
+            (row, i) => `<tr>
+            <td>${i + 1}</td>
+            <td><input data-fail="${i}" data-key="phase" value="${escapeAttr(row.phase)}" /></td>
+            <td><textarea data-fail="${i}" data-key="failed">${escapeHtml(row.failed)}</textarea></td>
+            <td><textarea data-fail="${i}" data-key="expected">${escapeHtml(row.expected)}</textarea></td>
+            <td><textarea data-fail="${i}" data-key="actual">${escapeHtml(row.actual)}</textarea></td>
+            <td><textarea data-fail="${i}" data-key="fix">${escapeHtml(row.fix)}</textarea></td>
+          </tr>`,
+          )
+          .join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '')
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;');
+      }
+
+      function escapeAttr(s) {
+        return escapeHtml(s).replaceAll('"', '&quot;');
+      }
+
+      function bindFields() {
+        document.querySelectorAll('[data-field]').forEach((input) => {
+          const key = input.getAttribute('data-field');
+          input.value = state.fields[key] || '';
+          input.addEventListener('input', () => {
+            state.fields[key] = input.value;
+            persist();
+          });
+        });
+      }
+
+      function bindPhases() {
+        document.getElementById('phases').addEventListener('change', (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLInputElement) || t.type !== 'checkbox') return;
+          const id = t.getAttribute('data-check');
+          state.checks[id] = t.checked;
+          t.closest('.item')?.classList.toggle('checked', t.checked);
+          persist();
+          updateProgress();
+        });
+
+        document.getElementById('phases').addEventListener('toggle', (e) => {
+          const el = e.target;
+          if (!(el instanceof HTMLDetailsElement)) return;
+          const id = el.getAttribute('data-phase');
+          state.open[id] = el.open;
+          persist();
+        }, true);
+      }
+
+      function bindFails() {
+        const body = document.getElementById('failBody');
+        body.addEventListener('input', (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement)) return;
+          const i = Number(t.getAttribute('data-fail'));
+          const key = t.getAttribute('data-key');
+          if (!state.fails[i]) return;
+          state.fails[i][key] = t.value;
+          persist();
+        });
+      }
+
+      document.getElementById('addFailRow').addEventListener('click', () => {
+        state.fails.push({ phase: '', failed: '', expected: '', actual: '', fix: '' });
+        renderFails();
+        persist();
+      });
+
+      document.getElementById('expandAll').addEventListener('click', () => {
+        PHASES.forEach((p) => {
+          state.open[p.id] = true;
+        });
+        renderPhases();
+        updateProgress();
+        persist();
+      });
+
+      document.getElementById('collapseAll').addEventListener('click', () => {
+        PHASES.forEach((p) => {
+          state.open[p.id] = false;
+        });
+        renderPhases();
+        updateProgress();
+        persist();
+      });
+
+      document.getElementById('resetAll').addEventListener('click', () => {
+        if (!confirm('Reset all checklist progress on this browser?')) return;
+        state = defaultState();
+        localStorage.removeItem(STORAGE_KEY);
+        init();
+      });
+
+      function init() {
+        renderPhases();
+        renderFails();
+        bindFields();
+        bindPhases();
+        bindFails();
+        updateProgress();
+        if (state.updatedAt) {
+          document.getElementById('lastSavedChip').textContent =
+            'Saved ' + new Date(state.updatedAt).toLocaleString();
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>
